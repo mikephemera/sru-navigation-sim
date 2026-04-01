@@ -256,13 +256,13 @@ def main():
     policy = runner.get_inference_policy(device=env.unwrapped.device)
 
     # Reset environment
-    obs, _ = env.get_observations()
+    obs = env.get_observations()
 
     # Simulate environment
     while simulation_app.is_running():
         # Run policy
         with torch.inference_mode():
-            actions = policy(obs)
+            actions = policy(obs["policy"])
         # Step environment
         obs, _, _, _ = env.step(actions)
 

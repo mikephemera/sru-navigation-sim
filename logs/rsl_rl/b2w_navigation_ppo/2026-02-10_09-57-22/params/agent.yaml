@@ -1,0 +1,55 @@
+seed: 60
+device: cuda:0
+num_steps_per_env: 16
+max_iterations: 15000
+empirical_normalization: false
+policy:
+  class_name: ActorCriticSRU
+  init_noise_std: 1.0
+  actor_hidden_dims:
+  - 512
+  - 256
+  - 128
+  critic_hidden_dims:
+  - 512
+  - 256
+  - 128
+  activation: elu
+  rnn_type: lstm_sru
+  rnn_hidden_size: 512
+  rnn_num_layers: 1
+  dropout: 0.2
+  num_cameras: 1
+  image_input_dims: !!python/tuple
+  - 64
+  - 5
+  - 8
+  height_input_dims: !!python/tuple
+  - 64
+  - 7
+  - 7
+algorithm:
+  class_name: PPO
+  value_loss_coef: 0.02
+  use_clipped_value_loss: true
+  clip_param: 0.2
+  value_clip_param: 0.2
+  entropy_coef: 0.00375
+  num_learning_epochs: 5
+  num_mini_batches: 4
+  learning_rate: 0.001
+  schedule: adaptive
+  gamma: 0.995
+  lam: 0.95
+  desired_kl: 0.01
+  max_grad_norm: 1.0
+reward_shifting_value: 0.05
+save_interval: 500
+experiment_name: b2w_navigation_ppo
+run_name: ''
+logger: wandb
+neptune_project: isaaclab
+wandb_project: isaaclab_nav_b2w
+resume: false
+load_run: .*
+load_checkpoint: model_.*.pt
